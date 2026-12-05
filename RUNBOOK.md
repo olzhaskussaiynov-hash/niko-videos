@@ -18,6 +18,9 @@ saying what broke (and push the partial work to a branch if useful).**
    If the skill `nikos-diary-series` is available, load it too.
 
 ## 1. Write the episode (in /home/claude/work)
+**If `episodes/day{N}/script.py` already exists (prepared in advance), use it:** copy it to /home/claude/work/script.py
+(and `episodes/day{N}/thumb.py` to /home/claude/work/thumb.py); `engine/extra{N}.py` is already in the work dir. Skip to the stills check.
+
 - `extra{N}.py`: new backgrounds (`engine.BGS`), fx kinds (wrap `scenes2.do_fx`), cards (`CARDS`):
   `title{N}` (copy c_title11 pattern: "DAY N" + episode name), 3–4 fact cards, `question{N}`.
   Copy the structure of `engine/extra11.py`. New places every episode (4–6 locations).
