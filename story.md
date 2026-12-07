@@ -4,7 +4,7 @@ LAST PUBLISHED DAY: see `LAST_DAY` (the daily task bumps it after scheduling a n
 
 ## Format (never change)
 - English, first person ("I", "we"), present tense, short punchy sentences. Narrator = Niko.
-- Every episode is understandable without the previous ones: hook (2–3 lines) → "My name is Niko. This is day N of the zombie apocalypse." (title card) → 20–40 s recap (recap card: my team) → new adventure in 4–6 NEW places.
+- (Owner, 2026-12-07) NO introductions and NO recap: never say "My name is Niko…", never introduce the team one by one, no recap card. Viewers leave during intros. Start straight inside the problem (first line = danger) and keep it a chain: problem → how we get out → next problem, a new problem or turn every ~3 seconds. The DAY N title card stays only as a silent 1–2 s visual on a short action line (no "my name is" voice). Who someone is comes out in passing, inside the action (e.g. "Tommy, the kid with the cure in his blood, slips"). New adventure in 4–6 NEW places.
 - Something happens every 2–3 seconds. No long static scenes.
 - 3–4 real, fact-checked facts per episode as cream cards (search the web, keep source links for the description).
 - 9:00 minimum length (≈1300 words, ≈85–100 lines).
