@@ -26,7 +26,7 @@ saying what broke (and push the partial work to a branch if useful).**
   Copy the structure of `engine/extra11.py`. New places every episode (4–6 locations).
 - `script.py`: `LINES = [S(text, BASE(...), **spec), ...]` and `MUSIC = [(None, "Night Attack"), ("first words of a line", "Hidden Truth"), ...]`
   (tracks: Night Attack, Hidden Truth, Dark Hallway, Horror Mytery, Horror Suspense).
-  Rules: see story.md "Format" — NO "My name is Niko" intro, NO team recap; start inside the problem, problem → escape → problem every ~3 s. ≈1300 words. Last two lines: `card="question{N}"`, then
+  Rules: see story.md "Format" — NO "My name is Niko" intro, NO team recap; start inside the problem, problem → escape → problem every ~3 s, organized into 4–5 DOPAMINE LOOPS (stakes → main question → twist → new hook; loop plan as a comment at the top of script.py — see story.md "Format"). ≈1300 words. Last two lines: `card="question{N}"`, then
   `S("Subscribe to Niko's Diary and turn on notifications.", card="sub7")`.
 - Fact-check each fact with WebSearch; keep 1 source URL per fact for the description.
 - `python3 make_day.py stills` → look at `sheet*.jpg` (Read them) and fix overlaps / missing characters.
