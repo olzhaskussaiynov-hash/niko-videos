@@ -93,3 +93,15 @@ YouTube "altered or synthetic content" = No (cartoon).
 ## 6. Report to the owner (in Russian)
 One short message: Day N is scheduled for 20:00, the title with a Russian translation, the question at the end,
 and the vidIQ post status. On any failure: what failed and that nothing was published.
+
+## 2026-12-16 — NEW HARD RULES (owner): MORE ZOMBIES, MORE CHASES
+Views fell to 0 (Days 12–20). Analysis: 42% of viewers leave in the first 17 s, "Day N" titles scare off new viewers, and the story drifted away from zombies (labs, dams, tunnels, talking). From now on:
+- **This is a zombie apocalypse: the whole city turned into zombies. Zombies in EVERY scene/location** (streets, rooftops, stairs, cars, windows) — hordes, not single ones.
+- **The core of every episode = escaping THROUGH zombies: chases, hordes, narrow escapes.** A new zombie threat every 20–40 seconds. No long sneaking-through-pipes/talking/planning scenes; max 2 lines of talk in a row, then zombies again.
+- **First 15 seconds = the biggest zombie moment of the episode** (flash-forward: "In 5 minutes, 200 zombies will…"), then ONE line of who/what, then action. Never start with quiet context.
+- **Every episode must be understandable for a stranger**: one short sentence of situation woven into the action (who we are + what we want), no recap block.
+- **Title WITHOUT "Day N" at the start** — a standalone zombie hook first, e.g. "I Led 300 Zombies Into a Trap | Niko's Diary Day 22". Day number only at the end of the title, small badge on the thumbnail, and in the description.
+- **Thumbnail: a huge scary zombie face/horde ALWAYS** (Day 11 style: shaded zombie close-up, glowing red eyes, teeth) + Niko scared + 2–3 words.
+- Facts (3–4) stay, but each one must be about surviving zombies/chases (running, hiding, climbing, cars, fire, noise), shown during action.
+- Keep the plot thread (Tommy, Kane, Biscuit) but move it forward THROUGH zombie action.
+- Also cut 2–3 vertical Shorts (≤45 s, the best chase moments) from each episode when there is time.
