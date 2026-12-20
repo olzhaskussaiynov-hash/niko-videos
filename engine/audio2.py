@@ -205,8 +205,11 @@ def build(voice, out):
                 add(t0 + (0.05 + q*0.8/n)*d, f("pops", "pop-small-in"), 0.4)
         if sp.get("shake"):
             add(t0, f("whooshes", "whoosh-fast-hard"), 0.3)
-        for fx in sp.get("fx", []) + sp.get("post", []) + sp.get("pre", []):
+        for fx in sp.get("fx", []) + sp.get("post", []) + sp.get("pre", []) + sp.get("over", []):
             k = fx[0]
+            if k == "fstamp":
+                add(t0 + 0.05, f("whooshes", "whoosh-fast-hard"), 0.35); add(t0 + 0.25, f("cinematic-hits", "cinematic-metal-big"), 0.3)
+                continue
             if k == "t":
                 w = fx[1]; dl = fx[5] if len(fx) > 5 else 0
                 tt = t0 + dl*d

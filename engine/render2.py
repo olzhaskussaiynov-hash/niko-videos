@@ -2,6 +2,7 @@ import sys, os, json, math, subprocess, cairo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from engine import *
 from scenes2 import run
+import scenes2
 import pastel, cards7, glob, importlib, sys, re as _re
 sys.path.insert(0, "/home/claude/work")
 for _m in sorted(glob.glob("/home/claude/work/extra*.py"), key=lambda p: int(_re.findall(r"\d+", os.path.basename(p))[0])):
@@ -25,6 +26,7 @@ def _is(card, prefixes):
 def timeline(voice):
     durs = json.load(open(f"/home/claude/work/vo_{voice}/durs.json"))
     tl = []
+    _day = [None]
     t = LEAD
     for i, ((txt, sc), d) in enumerate(zip(LINES, durs)):
         ex = 0.0
@@ -34,7 +36,8 @@ def timeline(voice):
         if sc.get("clock"): ex = max(ex, 0.1)
         seg = d + GAP + ex
         start = t if i else 0
-        tl.append(dict(i=i, spec=sc, text=txt, vstart=t, vdur=d, start=start, end=t+seg))
+        if sc.get("day"): _day[0] = sc["day"]
+        tl.append(dict(i=i, spec=sc, text=txt, vstart=t, vdur=d, start=start, end=t+seg, day=_day[0]))
         t += seg
     return tl
 
@@ -92,10 +95,58 @@ def draw_subs(ctx, seg, t):
             setc(ctx, col); ctx.fill()
             x0 += text_w(ctx, wd + " ")
 
-def badge2(ctx):
-    rrect(ctx, W-270, 50, 210, 64, 14); setc(ctx, "#0b0f1a", 0.75); ctx.fill_preserve()
+def badge2(ctx, day=None):
+    if day is None:
+        return
+    rrect(ctx, W-330, 48, 270, 92, 18); setc(ctx, "#0b0f1a", 0.72); ctx.fill_preserve()
     ctx.set_line_width(3); setc(ctx, "#ffe066"); ctx.stroke()
-    text(ctx, f"DAY {DAY}", W-165, 96, 36, "#ffe066")
+    text(ctx, f"DAY {day}", W-225 - (14 if day >= 100 else 0), 98, 40 if day < 100 else 36, "#ffe066")
+    rrect(ctx, W-305, 114, 220, 12, 6); setc(ctx, "#ffffff", 0.25); ctx.fill()
+    rrect(ctx, W-305, 114, max(12, 220*min(day, 100)/100), 12, 6); setc(ctx, "#ffe066"); ctx.fill()
+    text(ctx, "/ 100", W-100, 96, 24, "#ffffff")
+
+import numpy as _np, cv2 as _cv2
+_GR = {}
+def _grade_tabs(tone):
+    if tone in _GR: return _GR[tone]
+    x = _np.arange(256, dtype=_np.float32)/255
+    # (B, G, R) curves per tone: lift/gamma tints
+    T = {"day":   ((0.00, 1.02, 0.98), (0.00, 1.0, 1.0), (0.02, 1.0, 0.97)),
+         "dusk":  ((0.05, 1.0, 0.95), (0.00, 1.02, 1.0), (0.02, 1.0, 0.92)),
+         "night": ((0.07, 0.95, 0.92), (0.03, 1.02, 1.0), (0.00, 1.08, 1.0)),
+         "snow":  ((0.05, 0.95, 0.95), (0.02, 1.0, 1.0), (0.00, 1.04, 1.0)),
+         "warm":  ((0.00, 1.06, 1.0), (0.00, 1.0, 1.0), (0.04, 0.96, 0.95))}.get(tone, ((0, 1, 1),)*3)
+    luts = []
+    for lift, gam, gain in T:
+        y = _np.clip((lift + (1-lift)*x**gam*gain/1.0), 0, 1)
+        y = y*y*(3-2*y)*0.25 + y*0.75   # gentle S-curve contrast
+        luts.append((_np.clip(y, 0, 1)*255).astype(_np.uint8))
+    yy, xx = _np.mgrid[0:H, 0:W].astype(_np.float32)
+    vs = {"night": 0.5, "dusk": 0.38, "snow": 0.32}.get(tone, 0.26)
+    v = 1 - vs*(((xx-W/2)/(W/2))**2*0.8 + ((yy-H/2)/(H/2))**2)
+    vig = (_np.clip(v, 0, 1)*255).astype(_np.uint8)
+    vig = _cv2.merge([vig, vig, vig])
+    _GR[tone] = (luts, vig); return _GR[tone]
+_NOISE = [(_np.random.default_rng(i).normal(128, 9, (H//2, W//2)).clip(0, 255).astype(_np.uint8)) for i in range(4)]
+
+def grade(surf, tone, n):
+    surf.flush()
+    a = _np.ndarray((H, W, 4), _np.uint8, surf.get_data())
+    luts, vig = _grade_tabs(tone)
+    bgr = a[:, :, :3]
+    ch = [_cv2.LUT(bgr[:, :, i].copy(), luts[i]) for i in range(3)]
+    img = _cv2.merge(ch)
+    small = _cv2.resize(img, (W//4, H//4), interpolation=_cv2.INTER_AREA)
+    small = _cv2.GaussianBlur(small, (0, 0), 6)
+    bl = _cv2.resize(small, (W, H), interpolation=_cv2.INTER_LINEAR)
+    # screen-ish bloom: img + bloom*0.18 on bright areas
+    img = _cv2.addWeighted(img, 1.0, _cv2.subtract(bl, (110, 110, 110, 0)), 0.35, 0)
+    img = _cv2.multiply(img, vig, scale=1/255)
+    nz = _cv2.resize(_NOISE[n % 4], (W, H), interpolation=_cv2.INTER_NEAREST)
+    nz3 = _cv2.merge([nz, nz, nz])
+    img = _cv2.addWeighted(img, 1.0, nz3, 0.07, -128*0.07)
+    a[:, :, :3] = img
+    surf.mark_dirty()
 
 def find(tl, t):
     for s in tl:
@@ -116,8 +167,14 @@ def frame(tl, t, surf=None):
     ctx.translate(W/2, H/2); ctx.scale(pk, pk); ctx.translate(-W/2, -H/2)
     run(ctx, lt, d, seg["spec"])
     ctx.restore()
-    if seg["i"] > 4 and not _is(seg["spec"].get("card"), ("question", "sub", "title", "choice", "peephole")):
-        badge2(ctx)
+    iscard = "card" in seg["spec"]
+    if not iscard:
+        grade(surf, seg["spec"].get("tone", "day"), int(t*FPS))
+        ctx = cairo.Context(surf)
+    if seg.get("day") and not iscard:
+        badge2(ctx, seg["day"])
+    for fx in seg["spec"].get("over", []):
+        scenes2.do_fx(ctx, lt, d, fx)
     if not _is(seg["spec"].get("card"), ("title",)):
         draw_subs(ctx, seg, t)
     # fade in/out
