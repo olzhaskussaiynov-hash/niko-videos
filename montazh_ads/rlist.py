@@ -153,6 +153,17 @@ def spr_tile(sz, glyph, big=None):
     elif glyph == "split":
         d.rounded_rectangle((c - 115 * s, c - 95 * s, c + 115 * s, c - 45 * s), int(14 * s), fill=A)
         for k in (-1, 0, 1): d.rounded_rectangle((c + k * 80 * s - 32 * s, c + 5 * s, c + k * 80 * s + 32 * s, c + 100 * s), int(12 * s), fill=(240, 240, 242))
+    elif glyph == "speed":  # спид-рамп: шевроны
+        for k in range(3): x = c - 80 * s + k * 55 * s; d.line((x, c - 60 * s, x + 50 * s, c, x, c + 60 * s), fill=A if k == 2 else (240, 240, 242), width=int(18 * s), joint="curve")
+    elif glyph == "freeze":  # стоп-кадр: пауза
+        for k in (-1, 1): d.rounded_rectangle((c + k * 45 * s - 22 * s, c - 75 * s, c + k * 45 * s + 22 * s, c + 75 * s), int(10 * s), fill=A)
+    elif glyph == "glitch":  # глитч: сдвинутые полосы
+        for k, (dx, ww) in enumerate([(-30, 170), (25, 140), (-10, 200), (40, 120), (-40, 160)]):
+            y = c - 85 * s + k * 36 * s; x0 = c - ww * s / 2 + dx * s
+            d.rectangle((x0 - 8 * s, y, x0 + ww * s - 8 * s, y + 22 * s), fill=(61, 200, 255)); d.rectangle((x0, y, x0 + ww * s, y + 22 * s), fill=A if k % 2 else (240, 240, 242))
+    elif glyph == "cover":  # обложка: рамка 3:4 внутри 9:16
+        d.rounded_rectangle((c - 60 * s, c - 105 * s, c + 60 * s, c + 105 * s), int(14 * s), outline=(240, 240, 242), width=int(8 * s))
+        d.rounded_rectangle((c - 60 * s, c - 80 * s, c + 60 * s, c + 80 * s), int(8 * s), outline=A, width=int(12 * s))
     return shadowed(im, 40, 30, 110)
 def spr_window(title, w, h):
     im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
