@@ -164,6 +164,17 @@ def spr_tile(sz, glyph, big=None):
     elif glyph == "cover":  # обложка: рамка 3:4 внутри 9:16
         d.rounded_rectangle((c - 60 * s, c - 105 * s, c + 60 * s, c + 105 * s), int(14 * s), outline=(240, 240, 242), width=int(8 * s))
         d.rounded_rectangle((c - 60 * s, c - 80 * s, c + 60 * s, c + 80 * s), int(8 * s), outline=A, width=int(12 * s))
+    elif glyph == "vert":  # горизонт → вертикаль 9:16
+        d.rounded_rectangle((c - 125 * s, c - 40 * s, c - 5 * s, c + 30 * s), int(10 * s), outline=(240, 240, 242), width=int(8 * s))
+        d.rounded_rectangle((c + 30 * s, c - 100 * s, c + 110 * s, c + 100 * s), int(14 * s), outline=A, width=int(12 * s))
+        d.line((c - 10 * s, c + 70 * s, c + 20 * s, c + 70 * s), fill=A, width=int(10 * s))
+    elif glyph == "gif":  # GIF-плашка
+        d.rounded_rectangle((c - 110 * s, c - 75 * s, c + 110 * s, c + 75 * s), int(26 * s), outline=A, width=int(12 * s))
+        d.text((c, c + 2 * s), "GIF", font=F("Inter-Black.otf", int(88 * s)), fill=A, anchor="mm")
+    elif glyph == "merge":  # склейка клипов
+        for k, col in enumerate([(240, 240, 242), A, (240, 240, 242)]):
+            x = c - 120 * s + k * 82 * s; d.rounded_rectangle((x, c - 55 * s, x + 74 * s, c + 55 * s), int(12 * s), fill=col)
+        d.line((c - 120 * s, c + 90 * s, c + 120 * s, c + 90 * s), fill=A, width=int(10 * s))
     return shadowed(im, 40, 30, 110)
 def spr_window(title, w, h):
     im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
