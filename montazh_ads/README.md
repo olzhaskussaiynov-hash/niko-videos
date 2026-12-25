@@ -7,3 +7,4 @@
 ## Универсальный «список-рилс» (стили 1, 2, 4)
 `rlist.py <конфиг>` + `mixlist.py <конфиг>`. Конфиг (примеры в `configs/`): STYLE (1 тёмный салатовый / 2 светлая студия / 4 мягкий моушн), LANG, LINES (озвучка, числа словами), SUBS (субтитры), SCENES (hook → пункты → cta с МОНТАЖ).
 Запуск из папки с конфигом: `PYTHONPATH=. SCRIPT=c_x VODIR=vo_c_x LANG_CODE=ru python3 ../lumean.py`, затем `python3 ../rlist.py c_x preview` (лист кадров), `python3 ../rlist.py c_x && python3 ../mixlist.py c_x` → final_c_x.mp4.
+Первую фразу каждого рилса брать из hooks_ru.md (60 хуков), подставляя тему.
