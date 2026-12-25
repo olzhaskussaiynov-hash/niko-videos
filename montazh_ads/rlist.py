@@ -175,6 +175,13 @@ def spr_tile(sz, glyph, big=None):
         for k, col in enumerate([(240, 240, 242), A, (240, 240, 242)]):
             x = c - 120 * s + k * 82 * s; d.rounded_rectangle((x, c - 55 * s, x + 74 * s, c + 55 * s), int(12 * s), fill=col)
         d.line((c - 120 * s, c + 90 * s, c + 120 * s, c + 90 * s), fill=A, width=int(10 * s))
+    elif glyph and glyph.startswith("zone_"):  # кадр 9:16 с подсвеченной зоной (t верх / b низ / r право / c центр)
+        x0, y0, x1, y1 = c - 62 * s, c - 110 * s, c + 62 * s, c + 110 * s; z = glyph[5:]
+        if z == "t": d.rectangle((x0, y0, x1, y0 + 31 * s), fill=BAD)
+        if z == "b": d.rectangle((x0, y1 - 77 * s, x1, y1), fill=BAD)
+        if z == "r": d.rectangle((x1 - 28 * s, y0, x1, y1), fill=BAD)
+        if z == "c": d.rectangle((x0 + 10 * s, y0 + 36 * s, x1 - 32 * s, y1 - 82 * s), fill=(61, 200, 120))
+        d.rounded_rectangle((x0, y0, x1, y1), int(14 * s), outline=(240, 240, 242), width=int(8 * s))
     return shadowed(im, 40, 30, 110)
 def spr_window(title, w, h):
     im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
@@ -288,7 +295,7 @@ def scene(fr, si, t, T):
                 f = fit(ln, TF, 104, 900) if k == 0 else fit(ln, "lora", 96, 900)
                 paste(fr, cache(("hk_t", k), lambda: spr_text(ln, f, INK if k == 0 else ACC)), W / 2, 330 + k * 125, center=True)
             paste(fr, cache("hk_gl", lambda: spr_glass(820, 560)), 130, 660 + fl)
-            paste(fr, cache("hk_big", lambda: spr_text(S["big"], F("InterDisplay-SemiBold.otf", 300), TERRA)), W / 2, 870 + fl, center=True)
+            paste(fr, cache("hk_big", lambda: spr_text(S["big"], fit(S["big"], "InterDisplay-SemiBold.otf", 300, 740), TERRA)), W / 2, 870 + fl, center=True)
             paste(fr, cache("hk_s", lambda: spr_text(S["sub"], fit(S["sub"], "lora", 62, 740), INK)), W / 2, 1080 + fl, center=True)
             paste(fr, cache("hk_g", lambda: spr_pill(S["tag"], fit(S["tag"], "InterDisplay-SemiBold.otf", 44, 700), ACC, (255, 255, 255))), W / 2, 1290, center=True)
         return
