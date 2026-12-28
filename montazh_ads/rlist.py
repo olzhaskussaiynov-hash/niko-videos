@@ -332,7 +332,7 @@ def scene(fr, si, t, T):
         for k, (ok, tx) in enumerate(rows):
             d0 = 0.45 + 0.5 * k
             paste(fr, cache(("rw", si, k), lambda: spr_row(ok, tx)), 70 + 80 * (1 - A(d0)), 800 + k * 150, A(d0))
-        if S.get("note"): paste(fr, cache(("nt", si), lambda: spr_text("источник: " + S["note"], F(SF, 34), SOFT)), 70, 1110, A(1.5))
+        if S.get("note"): paste(fr, cache(("nt", si), lambda: spr_text(("дереккөз: " if C.LANG == "kk" else "источник: ") + S["note"], F(SF, 34), SOFT)), 70, 1110, A(1.5))
     elif ST == 2:
         paste(fr, cache(("lb", si), lambda: spr_pill(S["label"], F("Inter-Black.otf", 44), ACC, (255, 255, 255))), W / 2, 320, A(0), center=True)
         for k, ln in enumerate(S["title"]):
