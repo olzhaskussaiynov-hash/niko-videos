@@ -22,3 +22,8 @@
 - 2026-12-30 RU, стиль 2 — До/после: 5 правок одного рилса (configs/c_beforeafter_ru.py)
 - 2026-12-31 KZ, стиль 4 — Экспорт баптаулары: 5 параметр (1080×1920, 30 fps, H.264/AAC, 8–12 Мбит/с, «Upload at highest quality») (configs/c_export_kz.py)
 - 2027-01-01 KZ, стиль 1 — Тренд-эффект «мәтін адамның артында»: 4 қадам (configs/c_textbehind_kz.py)
+
+## Пачка 2027-01-02 … 04
+- 2027-01-02 RU, стиль 2 — Горизонтальное видео → рилс: 4 способа (кроп, блюр-фон, сплит, кроп за лицом; 9:16, шире — обрезка/полосы, hopperhq.com) (configs/c_vertical_ru.py)
+- 2027-01-03 KZ, стиль 4 — Қайта айналатын рилс (loop): 4 қадам (Instagram Views «may include multiple views… by the same accounts», help.instagram.com) (configs/c_loop_kz.py)
+- 2027-01-04 RU, стиль 1 — Цветокоррекция без CapCut: 4 правки вместо фильтра (configs/c_color_ru.py)
